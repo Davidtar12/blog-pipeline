@@ -1058,7 +1058,7 @@ def write_metadata(run_dir: str, blogger_url: str | None, substack_info: dict | 
 def main():
     parser = argparse.ArgumentParser(description="Blog + Substack pipeline")
     parser.add_argument("--keyword", required=True, help="Main keyword/topic")
-    parser.add_argument("--output-dir", default=r"I:\youtube_pipeline\blogs", help="Output directory")
+    parser.add_argument("--output-dir", default="output/blogs", help="Output directory")
     parser.add_argument("--blog-id", default=DEFAULT_BLOG_ID, help="Blogger blog ID")
     parser.add_argument("--publish-substack", action="store_true", help="Publish Substack instead of draft only")
     parser.add_argument("--images", type=int, default=5, help="Number of images to fetch")

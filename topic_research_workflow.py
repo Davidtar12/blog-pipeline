@@ -1,4 +1,4 @@
-"""Topic research workflow with mandatory Webshare proxy + I: drive storage.
+"""Topic research workflow with mandatory Webshare proxy.
 
 Pipeline for a supplied topic:
 
@@ -9,7 +9,7 @@ Pipeline for a supplied topic:
 3. For each video, reuse youtube_transcript_merger to pull captions or run the
     CUDA Whisper fallback (handled inside that module).
 4. Append Google summaries and YouTube transcripts, then save the report under
-    `I:\topic_research_outputs`.
+    `topic_research_outputs` (or the folder in TOPIC_OUTPUT_DIR).
 
 Dependencies
 ------------
@@ -46,14 +46,10 @@ WEBSHARE_PROXY_URL = os.getenv("WEBSHARE_PROXY_URL")
 if not WEBSHARE_PROXY_URL:
     raise SystemExit("Set WEBSHARE_PROXY_URL before running topic_research_workflow.")
 
-I_DRIVE_ROOT = Path("I:/")
-if not I_DRIVE_ROOT.exists():
-    raise SystemExit("Drive I: is required for output storage.")
-
 TOPIC = "REPLACE WITH YOUR TOPIC"
 GOOGLE_RESULT_COUNT = 4
 YOUTUBE_RESULT_COUNT = 5
-OUTPUT_DIR = I_DRIVE_ROOT / "topic_research_outputs"
+OUTPUT_DIR = Path(os.getenv("TOPIC_OUTPUT_DIR", "topic_research_outputs"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 MIN_PARAGRAPH_LENGTH = 40
 

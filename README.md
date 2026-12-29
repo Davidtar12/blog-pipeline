@@ -28,11 +28,11 @@ Place your `credentials.json` (Google OAuth) in the project root (it is in `.git
 ## Usage
 
 ```bash
-# Research and rank topics
-python topic_research_workflow.py --keywords "python automation" --output topics.csv
+# Gather sources on a topic (needs WEBSHARE_PROXY_URL)
+python topic_research_workflow.py "python automation"
 
-# Run full pipeline (scrape → write → publish)
-python blog_pipeline.py --topic "best python libraries 2025"
+# Run the full pipeline (scrape, write, publish)
+python blog_pipeline.py --keyword "best python libraries 2025"
 ```
 
 ## Notes
